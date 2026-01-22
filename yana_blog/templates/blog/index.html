@@ -1,0 +1,15 @@
+<DOCTYPE html>
+<html>
+  <head>
+    <title>Янин блог</title>
+  </head>
+  <body>
+    <h1>Профессиональная пародия на Блогикум с Яндекс Курса</h1>
+
+    {% for info in list_info %}
+      <p>{{ info }}</p>
+    {% endfor %}
+
+    <p><a href="{% url 'blog:info' %}">Информация</a></p>
+  </body>
+</html>
