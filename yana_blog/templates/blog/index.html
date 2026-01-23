@@ -1,15 +1,18 @@
-<DOCTYPE html>
-<html>
-  <head>
-    <title>Янин блог</title>
-  </head>
-  <body>
-    <h1>Профессиональная пародия на Блогикум с Яндекс Курса</h1>
+{% extends "base.html" %}
 
-    {% for info in list_info %}
-      <p>{{ info }}</p>
-    {% endfor %}
+{% block content %}
+  <div class="container">
+    <div class="row">
+      <h1>Профессиональная пародия на Блогикум с Яндекс Курса</h1>
+      <h2>Ещё заголовок</h2>
 
-    <p><a href="{% url 'blog:info' %}">Информация</a></p>
-  </body>
-</html>
+      <div class="col-md-12" style="background-color: #50c7c7">
+        {% for info in list_info %}
+          <p>{{ info }}</p>
+        {% endfor %}
+
+        <p><a href="{% url 'blog:info' %}">Информация</a></p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
