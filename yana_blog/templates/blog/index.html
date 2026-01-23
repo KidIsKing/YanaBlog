@@ -4,15 +4,19 @@
   <div class="container">
     <div class="row">
       <h1>Профессиональная пародия на Блогикум с Яндекс Курса</h1>
-      <h2>Ещё заголовок</h2>
+      <h2>Лучший блог 2026</h2>
 
-      <div class="col-md-12" style="background-color: #50c7c7">
-        {% for info in list_info %}
-          <p>{{ info }}</p>
-        {% endfor %}
-
-        <p><a href="{% url 'blog:info' %}">Информация</a></p>
-      </div>
+      {% for post in posts %}
+        <div class="card border-dark mb-12" style="margin: 20px">
+            <div class="card-header">
+              <span class="fw-bold">Категория:</span> <a href="{% url 'blog:category' post.category %}">{{post.category}}</a>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title"><span class="fw-bold">Название:</span> {{post.title}}</h5>
+              <p class="card-text">{{post.text}}</p>
+            </div>
+        </div>
+      {% endfor %}
     </div>
   </div>
 {% endblock %}

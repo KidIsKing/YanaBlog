@@ -1,18 +1,21 @@
+{% load static %}
+
 <header>
-  <nav class="navbar navbar-dark" style="background-color: #161521">
+  <nav class="navbar navbar-light" style="background-color: #b1deeb">
     <div class="container">
       <a class="navbar-brand" href="https://github.com/KidIsKing" target="_blank">
+        <img src="{% static 'img/YanaLogo1.png' %}" alt="Logo" width="30" height="30" class="d-inline-block align-text-top">
         YanaBrand
       </a>
     
-      <ul class="nav nav-pills">
+      <ul class="nav nav-tabs">
         <li class="nav-item">
           <a class="nav-link active" href="{% url 'blog:index' %}">
             Главная
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{% url 'blog:info' %}">
+          <a class="nav-link" href="{% url 'blog:about' %}">
               Информация
           </a>
         </li>
