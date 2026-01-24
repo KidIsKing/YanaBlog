@@ -1,4 +1,3 @@
-import locale
 from datetime import date
 from django.shortcuts import render
 
@@ -213,25 +212,12 @@ posts = [
     },
 ]
 
+# Сортировка списка по дате написания поста.
+sorted_posts = sorted(posts, key=lambda x: x["date"], reverse=True)
+
 
 def index(request):
     template_name = "blog/index.html"
-    # Сортировка списка по дате написания поста.
-    sorted_posts = sorted(posts, key=lambda x: x["date"], reverse=True)
-
-    # Перевод названия месяца на русский
-    # locale.setlocale(
-    #     category=locale.LC_ALL,
-    #     locale="Russian"  # Note: do not use "de_DE" as it doesn't work
-    # )
-
-    # now = datetime.now()
-    # for post in posts:
-    #     # if now < post["date"]:
-    #     #     del post
-    #     #     break
-    #     post["date"] = datetime.strftime(post["date"], "%d %B %Y")
-
     context = {"posts": sorted_posts}
     return render(request, template_name, context)
 
@@ -243,7 +229,7 @@ def about(request):
 
 def category_id(request, category_slug):
     template_name = "blog/category_id.html"
-    context = {"category_slug": category_slug, "posts": posts}
+    context = {"category_slug": category_slug, "posts": sorted_posts}
     return render(request, template_name, context)
 
 
