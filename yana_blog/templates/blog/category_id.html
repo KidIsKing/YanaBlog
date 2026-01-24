@@ -4,15 +4,15 @@
   <div class="container" style="margin: 40px">
     <div class="row">
       <div class="col-md-12">
-        <h1>Посты в категории - {{category_slug}}.</h1>
+        <h1>Посты в категории - {{ category_slug }}.</h1>
         {% for post in posts %}
           {% if post.category == category_slug %}
             <div class="card border-dark mb-12" style="margin: 20px">
               <div class="card-header">
-                <h5><span class="fw-bold">Название:</span> {{post.title}}</h5>
+                <h5><span class="fw-bold">Название:</span> {{ post.title }}</h5>
               </div>
               <div class="card-body">
-                <p class="card-text">{{post.text}}</p>
+                <p class="card-text">{{ post.text }}</p>
               </div>
             </div>
           {% endif %}
